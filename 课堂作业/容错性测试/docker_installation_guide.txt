@@ -1,0 +1,24 @@
+# Docker Desktop 安装指南
+
+## 下载 Docker Desktop
+1. 访问 Docker 官方网站下载页面：https://www.docker.com/products/docker-desktop/
+2. 点击 "Download for Windows" 按钮下载最新版本的 Docker Desktop 安装程序
+
+## 安装步骤
+1. 双击下载的安装程序（.exe文件）启动安装向导
+2. 在安装向导中，确保选中以下选项：
+   - "Install required Windows components for WSL 2"
+   - "Add shortcut to desktop"
+3. 点击 "OK" 开始安装过程
+4. 安装完成后，系统会提示重启计算机，请按照提示重启
+
+## 安装后的设置
+1. 重启后，Docker Desktop 会自动启动
+2. 如果出现 WSL 2 相关错误提示，可能需要下载并安装 WSL 2 Linux 内核更新包：
+   - 下载链接：https://wslstorestorage.blob.core.windows.net/wslblob/wsl_update_x64.msi
+   - 安装完成后再次重启计算机
+
+## 重要提示
+- 确保以管理员身份运行 Docker Desktop
+- 首次启动可能需要登录 Docker Hub 账号（可以跳过）
+- 安装完成后，建议先运行基本命令验证安装是否成功

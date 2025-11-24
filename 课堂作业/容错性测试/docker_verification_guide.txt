@@ -1,0 +1,51 @@
+# Docker 安装验证与配置指南
+
+## 验证 Docker 安装
+1. 安装完成后，打开 PowerShell（管理员身份）
+2. 运行以下命令检查 Docker 版本：
+   ```
+   docker --version
+   docker-compose --version
+   ```
+3. 运行 Docker Hello World 容器测试环境：
+   ```
+   docker run hello-world
+   ```
+   如果看到欢迎信息，表示 Docker 已正确安装并运行
+
+## 运行容错性测试应用
+在完成 Docker 安装后，可以按照以下步骤运行容错性测试应用：
+
+1. 确保 Docker Desktop 正在运行
+2. 打开 PowerShell，切换到容错性测试目录：
+   ```
+   cd "e:\学习\课程\研一上\现代软件测试\课堂作业\容错性测试"
+   ```
+3. 启动应用和数据库服务：
+   ```
+   docker-compose up -d
+   ```
+4. 等待服务启动完成（约30秒）
+5. 运行测试脚本：
+   ```
+   python test_resilience.py
+   ```
+
+## 常见问题排查
+1. 如果运行 `docker` 命令时提示找不到命令：
+   - 确保 Docker Desktop 正在运行
+   - 尝试关闭并重新打开 PowerShell
+
+2. 如果遇到端口冲突问题：
+   - 修改 docker-compose.yml 文件中的端口映射
+   - 默认使用端口 5000 用于 Flask 应用和 3306 用于 MySQL
+
+3. 如果数据库连接失败：
+   - 检查 docker-compose.yml 中的环境变量配置
+   - 确认数据库容器正在运行：`docker ps`
+
+## 停止服务
+测试完成后，可以停止所有服务：
+```
+docker-compose down
+```

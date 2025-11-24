@@ -1,0 +1,70 @@
+### 环境变量设置
+@baseUrl = http://127.0.0.1:5000
+
+### 测试1: 创建订单 - 成功
+POST {{baseUrl}}/order
+Content-Type: application/json
+
+{
+    "item": "book",
+    "qty": 2,
+    "amount": 200
+}
+
+### 测试2: 创建订单 - 库存不足
+POST {{baseUrl}}/order
+Content-Type: application/json
+
+{
+    "item": "book",
+    "qty": 50,
+    "amount": 100
+}
+
+### 测试3: 创建订单 - 无效商品
+POST {{baseUrl}}/order
+Content-Type: application/json
+
+{
+    "item": "invalid_item",
+    "qty": 1,
+    "amount": 100
+}
+
+### 测试4: 创建订单 - 支付金额超限
+POST {{baseUrl}}/order
+Content-Type: application/json
+
+{
+    "item": "pen",
+    "qty": 1,
+    "amount": 2000
+}
+
+### 测试5: 查询库存 - 存在商品
+GET {{baseUrl}}/inventory/book
+
+### 测试6: 查询库存 - 不存在商品
+GET {{baseUrl}}/inventory/nonexistent_item
+
+### 测试7: 查询支付状态 - 先创建订单再查询
+# 先创建订单获取order_id
+POST {{baseUrl}}/order
+Content-Type: application/json
+
+{
+    "item": "notebook",
+    "qty": 1,
+    "amount": 150
+}
+
+> {%
+    // 保存订单ID到变量
+    client.global.set("order_id", response.body.order_id);
+%}
+
+### 测试8: 使用保存的order_id查询支付状态
+GET {{baseUrl}}/payment/status/{{order_id}}
+
+### 测试9: 查询支付状态 - 不存在订单
+GET {{baseUrl}}/payment/status/invalid_order_id
